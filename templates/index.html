@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+        content="Generador de correos formales con inteligencia artificial. Describe el motivo, destinatario y tono y Gemini redactará el correo por ti." />
+  <title>MailAI — Generador de Correos Formales</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- ══ HEADER ══════════════════════════════════════════ -->
+    <header class="app-header">
+      <div class="header-icon">✉</div>
+      <h1>MailAI</h1>
+      <p>Genera correos formales profesionales con inteligencia artificial.<br>
+         Describe el contexto y Gemini redactará por ti.</p>
+    </header>
+
+    <!-- ══ FORMULARIO ══════════════════════════════════════ -->
+    <section class="card" aria-label="Formulario de generación">
+      <div class="section-label">
+        <span>⚙</span> Parámetros del Correo
+      </div>
+
+      <form id="email-form" novalidate>
+        <div class="form-grid">
+
+          <!-- Motivo -->
+          <div class="form-group">
+            <label for="motivo">
+              Motivo del correo <span class="required">*</span>
+            </label>
+            <textarea
+              id="motivo"
+              name="motivo"
+              placeholder="Describe el propósito del correo. Ej: Solicitar una reunión con el director de ventas para presentar una propuesta comercial…"
+              maxlength="500"
+              required
+            ></textarea>
+            <div style="text-align:right; font-size:0.78rem; color:var(--text-muted); margin-top:4px;">
+              <span id="motivo-count">0</span>/500 caracteres
+            </div>
+          </div>
+
+          <!-- Destinatario -->
+          <div class="form-group">
+            <label for="destinatario">
+              Destinatario <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              id="destinatario"
+              name="destinatario"
+              placeholder="Nombre, cargo o empresa. Ej: Lic. María Rodríguez, Gerente de RR.HH."
+              maxlength="120"
+              required
+            />
+          </div>
+
+          <!-- Tono -->
+          <div class="form-group">
+            <label for="tono">
+              Tono del correo <span class="required">*</span>
+            </label>
+            <select id="tono" name="tono" required>
+              <option value="" disabled selected>— Selecciona el tono deseado —</option>
+              <option value="Muy Formal y Protocolar">📋 Muy Formal y Protocolar</option>
+              <option value="Formal Estándar">📄 Formal Estándar</option>
+              <option value="Formal pero Cercano">🤝 Formal pero Cercano</option>
+              <option value="Profesional y Directo">🎯 Profesional y Directo</option>
+              <option value="Amigable y Profesional">😊 Amigable y Profesional</option>
+            </select>
+          </div>
+
+        </div><!-- /.form-grid -->
+
+        <!-- Error inline -->
+        <div id="error-message" class="error-message" role="alert" aria-live="polite"></div>
+
+        <!-- Botón principal -->
+        <button type="submit" id="btn-generate" class="btn-generate">
+          <div id="spinner" class="spinner" aria-hidden="true"></div>
+          <span id="btn-text">✦ Generar Correo</span>
+        </button>
+
+      </form>
+    </section>
+
+    <!-- ══ RESULTADO ════════════════════════════════════════ -->
+    <section class="card result-card" id="result-card" aria-label="Correo generado" aria-live="polite">
+
+      <div class="result-header">
+        <div class="result-title">
+          <span class="dot"></span>
+          Correo Generado
+        </div>
+        <div class="result-actions">
+          <button class="btn-action" id="btn-copy" title="Copiar correo al portapapeles">
+            <span>⧉</span> Copiar
+          </button>
+          <button class="btn-action" id="btn-new" title="Generar un correo nuevo">
+            <span>↺</span> Nuevo
+          </button>
+        </div>
+      </div>
+
+      <div id="email-output" class="email-output" aria-label="Texto del correo generado"></div>
+
+    </section>
+
+    <!-- ══ FOOTER ═══════════════════════════════════════════ -->
+    <footer class="app-footer">
+      <p>Impulsado por <a href="https://deepmind.google/technologies/gemini/" target="_blank" rel="noopener">Google Gemini Flash</a> · Desarrollado con Flask &amp; Python</p>
+    </footer>
+
+  </div><!-- /.app-wrapper -->
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

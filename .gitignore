@@ -1,0 +1,10 @@
+# Variables de entorno (¡nunca subas tu API key!)
+.env
+
+# Entorno virtual Python
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
